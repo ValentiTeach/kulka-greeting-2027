@@ -1,0 +1,111 @@
+/* Спільний каркас усіх листівок. Кольори й шрифти кожна листівка задає сама. */
+@import url(fonts.css);
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--text-font);
+  -webkit-tap-highlight-color: transparent;
+}
+h1, h2, p { margin: 0; text-wrap: balance; }
+[hidden] { display: none !important; }
+
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  outline: none;
+}
+
+/* Верхня панель */
+.bar {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .75rem clamp(1rem, 3vw, 2rem);
+  pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: .6rem 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+/* Кнопки */
+.btn {
+  font: inherit;
+  font-weight: var(--btn-weight, 600);
+  min-height: 3rem;
+  padding: .6rem 1.35rem;
+  border: 2px solid var(--btn-bg);
+  border-radius: var(--btn-radius, 999px);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: currentColor; }
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+/* Вікно «Підписати й надіслати» */
+dialog.share {
+  width: min(27rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: var(--dialog-radius, 1rem);
+  background: var(--dialog-bg);
+  color: var(--dialog-ink);
+  --ink: var(--dialog-ink);
+}
+dialog.share::backdrop { background: var(--backdrop); }
+.share h2 { font: 400 1.9rem/1.15 var(--head-font); margin-bottom: 1rem; }
+.field { display: block; margin-bottom: 1rem; }
+.field span { display: block; margin-bottom: .3rem; }
+.field input {
+  width: 100%;
+  min-height: 3rem;
+  padding: .5rem .85rem;
+  font: inherit;
+  font-size: 1.0625rem;
+  color: inherit;
+  background: #fff;
+  border: 2px solid var(--dialog-ink);
+  border-radius: var(--field-radius, .5rem);
+}
+.field input::placeholder { color: inherit; opacity: .6; }
+.share .status { min-height: 1.5em; margin-top: .75rem; }
+.share .close { margin-left: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Телефон, покладений горизонтально: усе в rem, тож зменшуємо сам rem */
+@media (max-height: 560px) and (min-aspect-ratio: 9/10) {
+  html { font-size: max(10px, 2.9vh); }
+  .field input { font-size: 16px; }
+}

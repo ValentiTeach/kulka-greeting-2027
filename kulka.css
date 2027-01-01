@@ -1,0 +1,103 @@
+/* Коробка від іграшок Клавдієвської фабрики: м'ята, малина, срібло. */
+:root {
+  --bg: #a9dccb;
+  --ink: #0b3f3c;
+  --berry: #c2185b;
+  --head-font: 'Marck Script', 'Segoe Script', cursive;
+  --text-font: 'Kurale', Georgia, serif;
+  --btn-bg: var(--berry);
+  --btn-ink: #fff;
+  --btn-weight: 400;
+  --focus: #0b3f3c;
+  --dialog-bg: #ffe3ec;
+  --dialog-ink: #0b3f3c;
+  --dialog-radius: 1.75rem;
+  --field-radius: 999px;
+  --backdrop: rgb(11 63 60 / .55);
+}
+body {
+  font-size: 1.1875rem;
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg stroke='%23c4ebdd' stroke-width='5' stroke-linecap='round' fill='none'%3E%3Cg id='a' transform='translate(90 90)'%3E%3Cpath d='M0-58V58M-50-29 50 29M-50 29 50-29M-12-50 0-38 12-50M-12 50 0 38 12 50M-49-14-33-19-37-35M49 14 33 19 37 35M-37 35-33 19-49 14M37-35 33-19 49-14'/%3E%3C/g%3E%3Cg transform='translate(270 270)'%3E%3Cpath d='M0-44V44M-44 0H44M-31-31 31 31M-31 31 31-31'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23c4ebdd'%3E%3Ccircle cx='270' cy='90' r='9'/%3E%3Ccircle cx='90' cy='270' r='9'/%3E%3Ccircle cx='180' cy='180' r='6'/%3E%3Ccircle cx='0' cy='180' r='6'/%3E%3Ccircle cx='360' cy='180' r='6'/%3E%3C/g%3E%3C/svg%3E") center / 360px;
+}
+
+#intro, #greet {
+  position: fixed;
+  z-index: 3;
+  left: clamp(1.25rem, 7vw, 7.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(40vw, 32rem);
+}
+h1, #greet h2 {
+  font: 400 clamp(3rem, 6.2vw, 6rem)/.95 var(--head-font);
+  color: var(--berry);
+  outline: none;
+  overflow-wrap: anywhere;
+  margin-bottom: 1.25rem;
+}
+#greet h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+#intro p, #greet p { font-size: 1.3125rem; text-wrap: pretty; }
+#intro .row { margin: 1.75rem 0 1rem; }
+#intro .link { margin-right: 1.5rem; }
+#blow {
+  min-width: 9rem;
+  min-height: 4rem;
+  font-size: 1.5rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#blow[aria-pressed=true] { background: #fff; color: var(--berry); }
+#cool { min-height: 4rem; }
+
+#greet { opacity: 0; transition: opacity .8s; }
+#greet.on { opacity: 1; }
+#greet .sign { font: 400 2.25rem/1.2 var(--head-font); color: var(--berry); margin-top: .5rem; }
+
+#paint { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: 1.25rem 0 1.5rem; }
+fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: .55rem; flex-wrap: wrap; }
+legend { padding: 0; margin-bottom: .35rem; }
+fieldset label { position: relative; cursor: pointer; }
+fieldset input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+fieldset i {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--c, #fff);
+}
+fieldset svg { width: 1.6rem; height: 1.6rem; stroke: var(--ink); fill: none; stroke-width: 2; stroke-linecap: round; }
+fieldset input:checked + i { box-shadow: 0 0 0 3px var(--ink); }
+fieldset input:focus-visible + i { outline: 3px solid var(--focus); outline-offset: 5px; }
+
+@media (max-aspect-ratio: 9/10) {
+  #intro, #greet {
+    left: 0; right: 0; top: auto; bottom: 0;
+    width: auto;
+    transform: none;
+    padding: 0 1.25rem max(1.1rem, env(safe-area-inset-bottom));
+  }
+  #intro { text-align: center; }
+  h1 { font-size: 3.4rem; margin-bottom: .5rem; }
+  #greet h2 { font-size: clamp(2.2rem, 10.5vw, 3.6rem); margin-bottom: .6rem; }
+  #intro p, #greet p { font-size: 1.125rem; line-height: 1.35; }
+  #intro .row { justify-content: center; margin: 1rem 0 .5rem; }
+  #intro .link { margin: 0 .6rem; }
+  #paint { margin: .8rem 0 1rem; }
+  #greet .sign { font-size: 1.9rem; margin: .25rem 0 .9rem; }
+  #greet .btn { flex: 1 1 auto; padding-inline: .9rem; }
+}
+.bar > * { background: var(--bg); padding: .35rem .8rem; border-radius: 999px; }
+@media (max-aspect-ratio: 9/10) {
+  #paint { flex-wrap: nowrap; justify-content: space-between; gap: .5rem; }
+  #paint fieldset { flex-wrap: nowrap; gap: .3rem; }
+  #paint legend { position: absolute; clip-path: inset(50%); }
+  #paint i { width: min(2.4rem, 9.4vw); height: min(2.4rem, 9.4vw); }
+  #greet .row { flex-wrap: nowrap; }
+  #greet .btn { padding-inline: .5rem; font-size: min(1.0625rem, 4.3vw); }
+}
+.no3d #greet { position: static; transform: none; width: auto; max-width: 38rem; margin: 15vh auto; padding: 0 1.25rem; }
+.no3d #paint, .no3d #again { display: none; }
+.no3d #greet .row { margin-top: 1.25rem; }

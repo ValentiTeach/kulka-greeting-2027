@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кулька на ялинку, видута для вас</title>
+<meta name="description" content="Новорічна листівка: видуй скляну іграшку, розпиши її та повісь на ялинку.">
+<meta property="og:title" content="Вам кулька на ялинку">
+<meta property="og:description" content="Відкрийте, роздивіться з усіх боків і видуйте свою.">
+<meta property="og:url" content="https://valentiteach.github.io/kulka-greeting-2027/">
+<meta property="og:image" content="https://valentiteach.github.io/kulka-greeting-2027/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#a9dccb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2v6' stroke='%230e4a46' stroke-width='2'/><rect x='12' y='6' width='8' height='5' rx='1' fill='%23e0a526'/><circle cx='16' cy='20' r='11' fill='%23c2185b'/><path d='M5.5 18h21M5.5 22h21' stroke='%23fff' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="kulka.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Скляна ялинкова іграшка. Тягніть, щоб покрутити."></canvas>
+
+<header class="bar">
+  <span></span>
+  <button class="link" id="sound" type="button">Вимкнути звук</button>
+</header>
+
+<div id="intro">
+  <h1>Видуйте кульку</h1>
+  <p id="hint" role="status">Тримайте кнопку, поки скло росте. Відпустіть, коли досить. Якщо передути, скло лусне.</p>
+  <div class="row">
+    <button class="btn" id="blow" type="button">Дути</button>
+    <button class="btn ghost" id="cool" type="button" hidden>Остудити</button>
+  </div>
+  <button class="link" id="mic" type="button">Дути в мікрофон</button>
+  <button class="link" id="skip" type="button">Одразу до привітання</button>
+</div>
+
+<section id="greet" hidden aria-label="Привітання">
+  <h2 data-greeting="З Новим 2027 роком!"></h2>
+  <p>Хай цей рік буде як ялинкова кулька: легкий, блискучий і в надійних руках. А якщо щось і розіб’ється, то тільки на щастя.</p>
+  <p class="sign" data-sign hidden></p>
+  <div id="paint">
+    <fieldset id="colors"><legend>Фарба</legend></fieldset>
+    <fieldset id="patterns"><legend>Розпис</legend></fieldset>
+  </div>
+  <div class="row">
+    <button class="btn" id="share" type="button">Підписати й надіслати</button>
+    <button class="btn ghost" id="again" type="button">Видути іншу</button>
+  </div>
+</section>
+
+<script type="module" src="kulka.js"></script>
+</body>
+</html>
